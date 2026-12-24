@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>CO₂ Emission Estimator</title><style>
+*{box-sizing:border-box}.site{font-family:system-ui,"Noto Sans Thai",sans-serif;color:#193c30;background:#f2f7f2;font-size:14px;line-height:1.65;border-radius:16px;overflow:hidden}.site .hero{background:linear-gradient(120deg,#123d30,#27805b);color:white;padding:32px 26px 52px}.site .hero h1{font-size:clamp(24px,4vw,34px);margin:8px 0}.site .hero p{color:#d8efe0;margin:0}.site .eyebrow{font-size:11px;letter-spacing:1px;color:#b9e9cb}.site .content{padding:0 16px 20px;margin-top:-25px}.site .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:12px}.site .panel{background:white;border:1px solid #e0eae2;border-radius:14px;padding:20px;margin-bottom:13px;box-shadow:0 5px 22px #1038200b}.site h2{font-size:17px;margin:0 0 14px}.site label{display:block;font-size:12px;font-weight:650;margin:12px 0 5px}.site input,.site select{width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid #cdded2;background:#fff;color:#214a36;font:inherit}.site .twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.site .result{margin-top:15px;background:#e7f5e9;padding:17px;border-radius:11px}.site .number,.site .factor{font-size:29px;color:#147348;font-weight:750;line-height:1.5}.site .small{font-size:12px;color:#718579}.site .buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.site button{background:#14734e;color:white;border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-weight:650}.site button.muted{background:#e8f1ea;color:#235840}.site .reference{background:#f2f7f3;padding:13px;border-radius:9px;margin-bottom:12px}.site a{color:#137046}.site .warning{margin-top:16px;background:#fff6e8;border:1px solid #ecdcbf;border-radius:9px;padding:12px;font-size:12px}.site details{margin-top:16px}.site summary{font-weight:650;cursor:pointer}.site .sectiontop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.site .sectiontop h2{margin:0}.site table{width:100%;border-collapse:collapse;font-size:12px}.site th,.site td{text-align:left;padding:9px 6px;border-bottom:1px solid #e6eee6}.site .tablewrap{overflow:auto;margin-top:14px}.site .graph{display:flex;align-items:flex-end;gap:8px;min-height:0;margin-top:14px}.site .bar{flex:1;min-width:22px;max-width:70px;background:#2a986d;border-radius:5px 5px 0 0;position:relative}.site .bar span{position:absolute;bottom:100%;left:0;font-size:10px;white-space:nowrap}.site .download{text-align:center;padding:20px 0}.site .download button{font-size:14px}.site .error{color:#b33333;font-size:12px;margin-top:8px}@media(max-width:650px){.site .grid{grid-template-columns:1fr}.site .content{padding:0 10px 15px}.site .panel{padding:15px}.site .hero{padding:24px 17px 48px}}
+</style></head><body><div id="co2-site" class="site" data-app-block-stream-enter="">
+  <div class="hero"><div class="eyebrow">🌿 BIOENERGY RESEARCH TOOL</div><h1>CO₂ Emission Estimator</h1><p>เครื่องมือประมาณมวลคาร์บอนไดออกไซด์จากการใช้น้ำมันเชื้อเพลิง</p></div>
+  <div class="content">
+    <div class="grid">
+      <section class="panel">
+        <h2>🧪 คำนวณปริมาณ CO₂</h2>
+        <label>ชนิดน้ำมันเชื้อเพลิง</label>
+        <select id="fuel">
+          <option value="wco">น้ำมันพืชใช้แล้ว (WCO)</option>
+          <option value="veg">น้ำมันพืชทั่วไป</option>
+          <option value="coconut">น้ำมันมะพร้าว</option>
+          <option value="olive">น้ำมันมะกอก</option>
+          <option value="palm">น้ำมันปาล์ม</option>
+          <option value="soy">น้ำมันถั่วเหลือง</option>
+          <option value="bio">ไบโอดีเซล B100</option>
+          <option value="custom">กำหนดค่าเอง</option>
+        </select>
+        <div id="customrow" style="display:none"><label>EF ที่กำหนดเอง (g CO₂/mL)</label><input id="custom" type="number" min=".000001" step="any" value="2.6"></div>
+        <div class="twocol">
+          <div><label>น้ำมันก่อนใช้ (mL)</label><input id="before" type="number" min="0" value="50"></div>
+          <div><label>น้ำมันหลังใช้ (mL)</label><input id="after" type="number" min="0" value="30"></div>
+        </div>
+        <label>ชื่อการทดลอง (ไม่บังคับ)</label><input id="experiment" type="text" placeholder="เช่น เชือกฝ้าย ครั้งที่ 1">
+        <div id="error" class="error"></div>
+        <div class="result"><div class="small">มวล CO₂ ประมาณการ</div><div class="number"><span id="result">52.560</span> <span style="font-size:16px">กรัม</span></div><div id="details" class="small">น้ำมันที่ลดลง 20.000 mL · EF 2.628 g/mL</div></div>
+        <div class="buttons"><button id="save">＋ บันทึกผล</button><button id="reset" class="muted">ล้างช่องกรอก</button></div>
+      </section>
+      <section class="panel">
+        <h2>📚 ที่มาของค่าคำนวณ</h2>
+        <div class="reference"><div class="small">Emission Factor ที่เลือก</div><div class="factor"><span id="factor">2.628</span> <span style="font-size:13px">g CO₂/mL</span></div><div id="source" class="small">Liu et al. (2012) — คำนวณจากคาร์บอน 77.91% และความหนาแน่น 0.92 g/mL ของตัวอย่าง WCO</div></div>
+        <a id="reference-link" target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/2073-4344/2/1/171" style="display: inline;">อ่านงานวิจัยต้นฉบับ ↗</a>
+        <details><summary>ดูสูตรคำนวณ</summary><p>ΔV = ปริมาตรเริ่มต้น − ปริมาตรคงเหลือ</p><p>CO₂ (g) = ΔV (mL) × EF (g/mL)</p></details>
+        <div class="warning">⚠️ ผลลัพธ์เป็นค่าประมาณตามสมมติฐานการเผาไหม้สมบูรณ์ ไม่ใช่การวัดก๊าซ CO₂ จากเตาจริง และปริมาตรน้ำมันที่ลดลงอาจไม่เท่ากับปริมาตรที่เผาไหม้ทั้งหมด</div>
+      </section>
+    </div>
+    <section class="panel"><div class="sectiontop"><h2>📊 บันทึกผลการทดลอง</h2><div class="buttons"><button id="export" class="muted">↓ ส่งออก CSV</button><button id="clear" class="muted">ลบทั้งหมด</button></div></div><div class="tablewrap"><table><thead><tr><th>ชุดทดลอง</th><th>น้ำมัน</th><th>ใช้ไป</th><th>CO₂ (g)</th><th></th></tr></thead><tbody id="history"><tr><td colspan="5" style="text-align: center;">ยังไม่มีข้อมูลที่บันทึก</td></tr></tbody></table></div><div id="graph" class="graph"></div></section>
+    <section class="panel"><h2>เกี่ยวกับโครงงาน</h2><p class="small">การศึกษาและพัฒนาเตาชีวพลังงานจากน้ำมันพืชใช้แล้วร่วมกับเทคโนโลยีพลังงานแสงอาทิตย์ เพื่อการแปรรูปผลผลิตทางการเกษตร</p><p class="small">พลังงานความร้อนมาจากการเผาไหม้น้ำมัน ส่วนแผงเซลล์แสงอาทิตย์ใช้สนับสนุนระบบไฟฟ้าของพัดลมเติมอากาศ</p></section>
+    <div class="download"><button id="download">⬇ ดาวน์โหลดไฟล์ index.html สำหรับ GitHub Pages</button><div class="small" data-app-block-stream-enter="">เว็บทำงานโดยไม่ต้องติดตั้งไลบรารีหรือใช้เซิร์ฟเวอร์</div></div>
+  </div>
+</div><script>(function co2Boot(){
+const $=id=>document.getElementById(id);
+const gallon=3785.411784;
+const refs={
+wco:{name:"น้ำมันพืชใช้แล้ว",ef:2.628,source:"Liu et al. (2012) — คำนวณจากคาร์บอน 77.91% และความหนาแน่น 0.92 g/mL ของตัวอย่าง WCO",url:"https://www.mdpi.com/2073-4344/2/1/171"},
+veg:{name:"น้ำมันพืชทั่วไป",ef:9790/gallon,source:"US EPA (2025) — Vegetable Oil: 9.79 kg CO₂/US gal",url:"https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf"},
+bio:{name:"ไบโอดีเซล B100",ef:9450/gallon,source:"US EPA (2025) — Biodiesel B100: 9.45 kg CO₂/US gal",url:"https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf"}
+};
+for(const [id,name] of Object.entries({coconut:"น้ำมันมะพร้าว",olive:"น้ำมันมะกอก",palm:"น้ำมันปาล์ม",soy:"น้ำมันถั่วเหลือง"})){refs[id]={...refs.veg,name,source:"ใช้ค่าอ้างอิง Vegetable Oil ทั่วไปจาก US EPA ไม่ใช่ค่าเฉพาะของ"+name};}
+const fmt=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3});
+let records=[];try{const x=JSON.parse(localStorage.getItem("co2-estimator-records")||"[]");if(Array.isArray(x))records=x;}catch(e){}
+function fuel(){return $("fuel").value==="custom"?{name:"กำหนดค่าเอง",ef:Number($("custom").value),source:"ผู้ใช้กำหนดค่าเอง (ต้องตรวจสอบที่มา)",url:""}:refs[$("fuel").value];}
+function calc(){
+const f=fuel(),a=Number($("before").value),b=Number($("after").value);
+$("customrow").style.display=$("fuel").value==="custom"?"block":"none";
+$("source").textContent=f.source;$("factor").textContent=Number.isFinite(f.ef)?fmt(f.ef):"—";
+$("reference-link").style.display=f.url?"inline":"none";if(f.url)$("reference-link").href=f.url;
+let err="";
+if($("before").value===""||$("after").value==="")err="กรุณากรอกปริมาตรให้ครบ";
+else if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0||b>a)err="ปริมาตรต้องไม่ติดลบ และหลังใช้ต้องไม่มากกว่าก่อนใช้";
+else if(!Number.isFinite(f.ef)||f.ef<=0||($("fuel").value==="custom"&&$("custom").value===""))err="กรุณาระบุค่า EF ที่มากกว่า 0";
+$("error").textContent=err;
+$("save").disabled=!!err;
+if(err){$("result").textContent="—";$("details").textContent="";return null;}
+const used=a-b,co2=used*f.ef;
+$("result").textContent=fmt(co2);$("details").textContent="น้ำมันที่ลดลง "+fmt(used)+" mL · EF "+fmt(f.ef)+" g/mL";
+return {label:$("experiment").value.trim(),fuel:f.name,used,ef:f.ef,co2,date:new Date().toISOString()};
+}
+function persist(){try{localStorage.setItem("co2-estimator-records",JSON.stringify(records));}catch(e){}}
+function render(){
+const tbody=$("history");tbody.replaceChildren();const graph=$("graph");graph.replaceChildren();
+if(!records.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="ยังไม่มีข้อมูลที่บันทึก";td.style.textAlign="center";tr.appendChild(td);tbody.appendChild(tr);return;}
+records.forEach((r,i)=>{const tr=document.createElement("tr");
+[r.label||"ชุดทดลอง "+(i+1),r.fuel,fmt(r.used),fmt(r.co2)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+const td=document.createElement("td"),btn=document.createElement("button");btn.textContent="ลบ";btn.className="muted";btn.onclick=()=>{records.splice(i,1);persist();render();};td.appendChild(btn);tr.appendChild(td);tbody.appendChild(tr);});
+const latest=records.slice(-10),max=Math.max(1,...latest.map(r=>r.co2));
+latest.forEach((r,i)=>{const bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(3,r.co2/max*100)+"px";const caption=document.createElement("span");caption.textContent=fmt(r.co2);bar.appendChild(caption);graph.appendChild(bar);});graph.style.height="135px";
+}
+["fuel","before","after","custom"].forEach(id=>$(id).addEventListener("input",calc));
+$("save").onclick=()=>{const r=calc();if(!r)return;records.push(r);persist();render();$("experiment").value="";};
+$("reset").onclick=()=>{$("before").value="";$("after").value="";$("experiment").value="";calc();};
+$("clear").onclick=()=>{if(confirm("ลบข้อมูลทั้งหมดหรือไม่?")){records=[];persist();render();$("graph").style.height="0";}};
+$("export").onclick=()=>{if(!records.length){alert("ยังไม่มีประวัติ");return;}const rows=[["Date","Experiment","Fuel","Used_mL","EF_g_per_mL","Estimated_CO2_g"],...records.map(r=>[r.date,r.label,r.fuel,r.used,r.ef,r.co2])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadFile(csv,"CO2_Results.csv","text/csv;charset=utf-8");};
+function downloadFile(data,name,type){const blob=new Blob([data],{type});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);}
+$("download").onclick=()=>{
+const css=$("co2-style").textContent;
+const html=$("co2-site").outerHTML;
+const js=co2Boot.toString();
+const source='<!DOCTYPE html>\n<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>CO₂ Emission Estimator</title><style>'+css+'</style></head><body>'+html+'<'+'script>('+js+')();<'+'/script></body></html>';
+downloadFile(source,"index.html","text/html;charset=utf-8");
+};
+calc();render();
+})();</script></body></html>
