@@ -37,7 +37,7 @@
       </section>
     </div>
     <section class="panel"><div class="sectiontop"><h2>📊 บันทึกผลการทดลอง</h2><div class="buttons"><button id="export" class="muted">↓ ส่งออก CSV</button><button id="clear" class="muted">ลบทั้งหมด</button></div></div><div class="tablewrap"><table><thead><tr><th>ชุดทดลอง</th><th>น้ำมัน</th><th>ใช้ไป</th><th>CO₂ (g)</th><th></th></tr></thead><tbody id="history"><tr><td colspan="5" style="text-align: center;">ยังไม่มีข้อมูลที่บันทึก</td></tr></tbody></table></div><div id="graph" class="graph"></div></section>
-    <section class="panel"><h2>เกี่ยวกับโครงงาน</h2><p class="small">การศึกษาและพัฒนาเตาชีวพลังงานจากน้ำมันพืชใช้แล้วร่วมกับเทคโนโลยีพลังงานแสงอาทิตย์ เพื่อการแปรรูปผลผลิตทางการเกษตร</p><p class="small">พลังงานความร้อนมาจากการเผาไหม้น้ำมัน ส่วนแผงเซลล์แสงอาทิตย์ใช้สนับสนุนระบบไฟฟ้าของพัดลมเติมอากาศ</p></section>
+    
     <div class="download"><button id="download">⬇ ดาวน์โหลดไฟล์ index.html สำหรับ GitHub Pages</button><div class="small" data-app-block-stream-enter="">เว็บทำงานโดยไม่ต้องติดตั้งไลบรารีหรือใช้เซิร์ฟเวอร์</div></div>
   </div>
 </div><script>(function co2Boot(){
@@ -64,7 +64,7 @@ else if(!Number.isFinite(f.ef)||f.ef<=0||($("fuel").value==="custom"&&$("custom"
 $("error").textContent=err;
 $("save").disabled=!!err;
 if(err){$("result").textContent="—";$("details").textContent="";return null;}
-const used=a-b,co2=used*f.ef;
+const used=a-b,co2=used*f.ef;ดด
 $("result").textContent=fmt(co2);$("details").textContent="น้ำมันที่ลดลง "+fmt(used)+" mL · EF "+fmt(f.ef)+" g/mL";
 return {label:$("experiment").value.trim(),fuel:f.name,used,ef:f.ef,co2,date:new Date().toISOString()};
 }
